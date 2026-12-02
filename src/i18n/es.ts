@@ -13,6 +13,8 @@ export const es = {
 
   meta: {
     tagline: 'Ingeniería que se percibe.',
+    /** <title> del inicio: lo que hacemos, con las palabras que la gente busca. */
+    title: 'Perceptia · Desarrollo web y software a la medida',
     description:
       'Perceptia es un estudio de software: websites, landing pages, MVPs, desarrollo a la medida y automatizaciones que se entienden al primer vistazo.',
   },
@@ -229,7 +231,7 @@ export const es = {
   },
 
   processPage: {
-    title: 'Proceso',
+    title: 'Cómo trabajamos: proceso de desarrollo de software',
     description: 'Cómo trabajamos en Perceptia: descubrimiento, propuesta, ciclos semanales y lanzamiento. Transparencia y entregas claras en cada etapa.',
     eyebrow: 'Proceso',
     h1: ['Del primer café al ', 'lanzamiento'],
@@ -266,7 +268,7 @@ export const es = {
   },
 
   servicesPage: {
-    title: 'Servicios',
+    title: 'Servicios: páginas web, MVPs, software y automatización',
     description:
       'Websites y landing pages, MVPs, desarrollo a la medida y automatizaciones. Diseño y desarrollo de software en Colombia, Puerto Rico y Estados Unidos.',
     eyebrow: 'Servicios',
@@ -275,7 +277,7 @@ export const es = {
   },
 
   projectsPage: {
-    title: 'Proyectos',
+    title: 'Proyectos: páginas web y apps en producción',
     description:
       'Websites y apps web que ya están en el mundo: MiQuarto, Aktiva Experience, Raíz & Alma, Casa Mayor Realtor y más.',
     eyebrow: 'Proyectos',
@@ -284,7 +286,7 @@ export const es = {
   },
 
   contactPage: {
-    title: 'Cotizar proyecto',
+    title: 'Cotiza tu página web o software',
     description: 'Cuéntanos tu proyecto y te enviamos una propuesta: websites, MVPs, software a la medida y automatizaciones.',
     eyebrow: 'Contacto',
     h1: ['Cotiza tu ', 'proyecto'],

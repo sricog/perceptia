@@ -2,7 +2,7 @@
 import { ClientRouter } from 'astro:transitions';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
-import { site } from '../data/site';
+import { site, services } from '../data/site';
 import { useI18n, langs, routes, dict, type RouteKey } from '../i18n';
 import '../styles/global.css';
 
@@ -11,12 +11,76 @@ interface Props {
   description?: string;
   /** Página equivalente en cada idioma (hreflang y selector). Sin ella, el otro idioma apunta al inicio. */
   route?: RouteKey;
+  /** Páginas que no deben salir en buscadores (404): sin canónica ni datos estructurados. */
+  noindex?: boolean;
 }
 const { t, lang } = useI18n(Astro.url);
-const { title, description = t.meta.description, route } = Astro.props;
-const fullTitle = title ? `${title} · Perceptia` : `Perceptia · ${t.meta.tagline}`;
-const canonical = new URL(Astro.url.pathname, site.url).href;
-const alternates = route ? langs.map((l) => ({ l, href: new URL(routes[route][l], site.url).href })) : [];
+const { title, description = t.meta.description, route, noindex = false } = Astro.props;
+const fullTitle = title ? `${title} · Perceptia` : t.meta.title;
+const abs = (path: string) => new URL(path, site.url).href;
+const canonical = abs(Astro.url.pathname);
+const alternates = route ? langs.map((l) => ({ l, href: abs(routes[route][l]) })) : [];
+const ogImage = abs('/og-image.png');
+
+// Datos estructurados (schema.org): quién es Perceptia, el sitio y esta página.
+const orgId = `${site.url}/#organization`;
+const siteId = `${site.url}/#website`;
+const home = abs(routes.home[lang]);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'ProfessionalService',
+      '@id': orgId,
+      name: site.name,
+      url: site.url,
+      description: t.meta.description,
+      logo: abs('/apple-touch-icon.png'),
+      image: ogImage,
+      email: site.email,
+      telephone: `+${site.whatsappNumber}`,
+      address: { '@type': 'PostalAddress', addressLocality: 'Medellín', addressRegion: 'Antioquia', addressCountry: 'CO' },
+      areaServed: t.reach.places.map((p) => ({ '@type': 'Country', name: p.name })),
+      knowsLanguage: langs,
+      sameAs: [site.instagram],
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: t.nav.services,
+        itemListElement: services.map((s) => ({
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: t.services[s.id].title,
+            description: t.services[s.id].long,
+            url: abs(`${routes.services[lang]}#${t.services[s.id].slug}`),
+          },
+        })),
+      },
+    },
+    { '@type': 'WebSite', '@id': siteId, url: site.url, name: site.name, inLanguage: langs, publisher: { '@id': orgId } },
+    {
+      '@type': 'WebPage',
+      '@id': `${canonical}#webpage`,
+      url: canonical,
+      name: fullTitle,
+      description,
+      inLanguage: t.htmlLang,
+      isPartOf: { '@id': siteId },
+      about: { '@id': orgId },
+    },
+    ...(route && route !== 'home'
+      ? [
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: t.nav.home, item: home },
+              { '@type': 'ListItem', position: 2, name: title, item: canonical },
+            ],
+          },
+        ]
+      : []),
+  ],
+};
 ---
 
 <!doctype html>
@@ -26,9 +90,9 @@ const alternates = route ? langs.map((l) => ({ l, href: new URL(routes[route][l]
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     {alternates.map((a) => <link rel="alternate" hreflang={dict(a.l).htmlLang} href={a.href} />)}
-    {route && <link rel="alternate" hreflang="x-default" href={new URL(routes[route].es, site.url).href} />}
+    {route && <link rel="alternate" hreflang="x-default" href={abs(routes[route].es)} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#03130F" />
@@ -36,14 +100,15 @@ const alternates = route ? langs.map((l) => ({ l, href: new URL(routes[route][l]
     <meta property="og:site_name" content="Perceptia" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
+    {!noindex && <meta property="og:url" content={canonical} />}
     <meta property="og:locale" content={t.ogLocale} />
     {langs.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={dict(l).ogLocale} />)}
-    <meta property="og:image" content={new URL('/og-image.png', site.url).href} />
-    <meta property="og:image:width" content="512" />
-    <meta property="og:image:height" content="512" />
-    <meta property="og:image:alt" content="Perceptia" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`Perceptia · ${t.meta.tagline}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {!noindex && <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />}
     <noscript><style>[data-reveal]{opacity:1!important;transform:none!important;filter:none!important}[data-steps-pin]{position:static!important}[data-steps-pin]>[data-reveal]{display:block!important}[data-steps-space]{display:none!important}[data-step-panel]{opacity:1!important;transform:none!important}</style></noscript>
     <ClientRouter />
   </head>
