@@ -12,15 +12,18 @@ export const defaultLang: Lang = 'es';
 
 const dicts: Record<Lang, Dict> = { es, en };
 
-/** Rutas equivalentes en cada idioma; el selector de idioma y hreflang salen de aquí. */
+/**
+ * Rutas equivalentes en cada idioma; el selector de idioma y hreflang salen de aquí.
+ * Siempre con barra final: es la URL que sirve Cloudflare sin redirigir.
+ */
 export const routes = {
   home: { es: '/', en: '/en/' },
-  services: { es: '/servicios', en: '/en/services' },
-  projects: { es: '/proyectos', en: '/en/projects' },
-  process: { es: '/proceso', en: '/en/process' },
-  contact: { es: '/contacto', en: '/en/contact' },
-  terms: { es: '/terminos', en: '/en/terms' },
-  privacy: { es: '/tratamiento-de-datos', en: '/en/privacy' },
+  services: { es: '/servicios/', en: '/en/services/' },
+  projects: { es: '/proyectos/', en: '/en/projects/' },
+  process: { es: '/proceso/', en: '/en/process/' },
+  contact: { es: '/contacto/', en: '/en/contact/' },
+  terms: { es: '/terminos/', en: '/en/terms/' },
+  privacy: { es: '/tratamiento-de-datos/', en: '/en/privacy/' },
 } satisfies Record<string, Record<Lang, string>>;
 export type RouteKey = keyof typeof routes;
 

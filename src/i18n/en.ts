@@ -9,6 +9,7 @@ export const en: Dict = {
 
   meta: {
     tagline: 'Engineering you can perceive.',
+    title: 'Perceptia · Web development and custom software studio',
     description:
       'Perceptia is a software studio building websites, landing pages, MVPs, custom software and automations that make sense at first glance.',
   },
@@ -218,7 +219,7 @@ export const en: Dict = {
   },
 
   processPage: {
-    title: 'Process',
+    title: 'How we work: our software development process',
     description: 'How we work at Perceptia: discovery, proposal, weekly cycles and launch. Book a 30-minute call.',
     eyebrow: 'Process',
     h1: ['From first coffee to ', 'launch'],
@@ -255,7 +256,7 @@ export const en: Dict = {
   },
 
   servicesPage: {
-    title: 'Services',
+    title: 'Services: websites, MVPs, custom software and automation',
     description:
       'Websites and landing pages, MVPs, custom software and automation. Software design and development for Colombia, Puerto Rico and the United States.',
     eyebrow: 'Services',
@@ -264,7 +265,7 @@ export const en: Dict = {
   },
 
   projectsPage: {
-    title: 'Projects',
+    title: 'Projects: websites and web apps in production',
     description:
       'Websites and web apps already out in the world: MiQuarto, Aktiva Experience, Raíz & Alma, Casa Mayor Realtor and more.',
     eyebrow: 'Projects',
@@ -273,7 +274,7 @@ export const en: Dict = {
   },
 
   contactPage: {
-    title: 'Get a quote',
+    title: 'Get a quote for your website or software',
     description: "Tell us about your project and we'll send you a proposal: websites, MVPs, custom software and automation.",
     eyebrow: 'Contact',
     h1: ['Start your ', 'project'],

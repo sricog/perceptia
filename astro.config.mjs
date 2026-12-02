@@ -29,7 +29,9 @@ const localized404 = () => ({
 export default defineConfig({
   site: 'https://perceptiastudio.com',
   output: 'static',
-  trailingSlash: 'ignore',
+  // Cloudflare sirve cada página con barra final (307 desde la versión sin barra):
+  // los enlaces, la canónica y el sitemap usan siempre esa forma.
+  trailingSlash: 'always',
   // Español en la raíz, inglés bajo /en/. Los textos están en src/i18n.
   i18n: {
     locales: ['es', 'en'],
